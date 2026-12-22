@@ -1,11 +1,13 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { apiClient, TOKEN_STORAGE_KEY } from '../lib/api';
+import { apiBaseUrl, apiClient, TOKEN_STORAGE_KEY } from '../lib/api';
+import { authClient } from '../lib/authClient';
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [googleAuthEnabled, setGoogleAuthEnabled] = useState(true);
 
   const refreshProfile = useCallback(async () => {
     const { data } = await apiClient.get('/auth/me');
@@ -16,45 +18,113 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     let active = true;
 
-    async function restoreSession() {
-      const token = localStorage.getItem(TOKEN_STORAGE_KEY);
-      if (!token) {
-        if (active) setLoading(false);
-        return;
-      }
-
+    async function bootstrapAuth() {
       try {
-        const { data } = await apiClient.get('/auth/me');
-        if (active && data?.email) {
-          setUser(data);
+        const [providersRes, meRes] = await Promise.allSettled([
+          apiClient.get('/auth/providers'),
+          apiClient.get('/auth/me'),
+        ]);
+
+        if (
+          active &&
+          providersRes.status === 'fulfilled' &&
+          typeof providersRes.value?.data?.googleEnabled === 'boolean'
+        ) {
+          setGoogleAuthEnabled(providersRes.value.data.googleEnabled);
         }
-      } catch {
-        localStorage.removeItem(TOKEN_STORAGE_KEY);
-        if (active) setUser(null);
+
+        if (active && meRes.status === 'fulfilled' && meRes.value?.data?.email) {
+          setUser(meRes.value.data);
+        } else {
+          localStorage.removeItem(TOKEN_STORAGE_KEY);
+          if (active) setUser(null);
+        }
       } finally {
         if (active) setLoading(false);
       }
     }
 
-    restoreSession();
+    bootstrapAuth();
     return () => {
       active = false;
     };
   }, []);
 
   const registerDonor = useCallback(async (payload) => {
-    const { data } = await apiClient.post('/auth/register', payload);
+    const { data, error } = await authClient.signUp.email({
+      name: payload.name,
+      email: payload.email,
+      password: payload.password,
+      image: payload.avatar || '',
+      bloodGroup: payload.bloodGroup,
+      district: payload.district,
+      upazila: payload.upazila,
+    });
+
+    if (error) {
+      throw new Error(error.message || 'Registration failed. Please verify your details.');
+    }
     return data;
   }, []);
 
-  const loginUser = useCallback(async ({ email, password }) => {
-    const { data } = await apiClient.post('/auth/login', { email, password });
-    if (data?.token) {
-      localStorage.setItem(TOKEN_STORAGE_KEY, data.token);
+  const loginUser = useCallback(
+    async ({ email, password }) => {
+      const { error } = await authClient.signIn.email({
+        email,
+        password,
+      });
+      if (error) {
+        throw new Error(error.message || 'Invalid email or password.');
+      }
+      return refreshProfile();
+    },
+    [refreshProfile]
+  );
+
+  const loginWithGoogle = useCallback(async (redirectTarget = '/dashboard') => {
+    const { data: providers } = await apiClient
+      .get('/auth/providers')
+      .catch(() => ({ data: { googleEnabled: googleAuthEnabled } }));
+
+    if (providers && providers.googleEnabled === false) {
+      throw new Error(
+        'Google Sign-In needs GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET configured on the backend server (.env).'
+      );
     }
-    setUser(data.user);
-    return data.user;
-  }, []);
+
+    const safeNext =
+      typeof redirectTarget === 'string' && redirectTarget.startsWith('/')
+        ? redirectTarget
+        : '/dashboard';
+
+    const callbackURL = `${apiBaseUrl}/auth/oauth-success?clientOrigin=${encodeURIComponent(
+      window.location.origin
+    )}&next=${encodeURIComponent(safeNext)}`;
+
+    const result = await authClient.signIn.social({
+      provider: 'google',
+      callbackURL,
+      errorCallbackURL: `${window.location.origin}/login`,
+    });
+
+    if (result?.error) {
+      throw new Error(result.error.message || 'Failed to initiate Google sign-in.');
+    }
+  }, [googleAuthEnabled]);
+
+  const completeOAuthCallback = useCallback(
+    async (ott) => {
+      if (!ott) {
+        throw new Error('Missing Better Auth verification token from Google callback.');
+      }
+      const { error } = await authClient.oneTimeToken.verify({ token: ott });
+      if (error) {
+        throw new Error(error.message || 'Failed to verify Google authentication token.');
+      }
+      return refreshProfile();
+    },
+    [refreshProfile]
+  );
 
   const updateUserProfile = useCallback(async (updates) => {
     const { data } = await apiClient.patch('/auth/profile', updates);
@@ -62,9 +132,15 @@ export function AuthProvider({ children }) {
     return data.user;
   }, []);
 
-  const logoutUser = useCallback(() => {
-    localStorage.removeItem(TOKEN_STORAGE_KEY);
-    setUser(null);
+  const logoutUser = useCallback(async () => {
+    try {
+      await authClient.signOut();
+    } catch {
+      // Clear local session regardless of network failure
+    } finally {
+      localStorage.removeItem(TOKEN_STORAGE_KEY);
+      setUser(null);
+    }
   }, []);
 
   return (
@@ -72,8 +148,11 @@ export function AuthProvider({ children }) {
       value={{
         user,
         loading,
+        googleAuthEnabled,
         registerDonor,
         loginUser,
+        loginWithGoogle,
+        completeOAuthCallback,
         updateUserProfile,
         refreshProfile,
         logoutUser,

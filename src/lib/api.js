@@ -6,10 +6,13 @@ if (import.meta.env.PROD && !import.meta.env.VITE_API_URL) {
   console.error('[RedPulse] VITE_API_URL is missing in production build.');
 }
 
-const apiBaseUrl = (import.meta.env.VITE_API_URL || 'http://localhost:5001').trim().replace(/\/+$/, '');
+export const apiBaseUrl = (import.meta.env.VITE_API_URL || 'http://localhost:5001')
+  .trim()
+  .replace(/\/+$/, '');
 
 export const apiClient = axios.create({
   baseURL: apiBaseUrl,
+  withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
   },
