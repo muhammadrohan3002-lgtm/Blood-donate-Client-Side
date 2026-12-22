@@ -4,10 +4,16 @@ import { authClient } from '../lib/authClient';
 
 const AuthContext = createContext(null);
 
+const FALLBACK_GOOGLE_CLIENT_ID = (import.meta.env.VITE_GOOGLE_CLIENT_ID || '').trim();
+
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [googleAuthEnabled, setGoogleAuthEnabled] = useState(true);
+  const [googleAuth, setGoogleAuth] = useState({
+    enabled: Boolean(FALLBACK_GOOGLE_CLIENT_ID),
+    mode: FALLBACK_GOOGLE_CLIENT_ID ? 'one-tap' : 'none',
+    clientId: FALLBACK_GOOGLE_CLIENT_ID,
+  });
 
   const refreshProfile = useCallback(async () => {
     const { data } = await apiClient.get('/auth/me');
@@ -25,12 +31,13 @@ export function AuthProvider({ children }) {
           apiClient.get('/auth/me'),
         ]);
 
-        if (
-          active &&
-          providersRes.status === 'fulfilled' &&
-          typeof providersRes.value?.data?.googleEnabled === 'boolean'
-        ) {
-          setGoogleAuthEnabled(providersRes.value.data.googleEnabled);
+        if (active && providersRes.status === 'fulfilled' && providersRes.value?.data) {
+          const p = providersRes.value.data;
+          setGoogleAuth({
+            enabled: Boolean(p.googleEnabled),
+            mode: p.googleMode || (p.googleEnabled ? 'one-tap' : 'none'),
+            clientId: (p.googleClientId || FALLBACK_GOOGLE_CLIENT_ID || '').trim(),
+          });
         }
 
         if (active && meRes.status === 'fulfilled' && meRes.value?.data?.email) {
@@ -82,36 +89,52 @@ export function AuthProvider({ children }) {
     [refreshProfile]
   );
 
-  const loginWithGoogle = useCallback(async (redirectTarget = '/dashboard') => {
-    const { data: providers } = await apiClient
-      .get('/auth/providers')
-      .catch(() => ({ data: { googleEnabled: googleAuthEnabled } }));
+  const loginWithGoogle = useCallback(
+    async (redirectTarget = '/dashboard') => {
+      if (!googleAuth.enabled || googleAuth.mode !== 'oauth-redirect') {
+        throw new Error(
+          'Google OAuth redirect requires GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET on the server.'
+        );
+      }
 
-    if (providers && providers.googleEnabled === false) {
-      throw new Error(
-        'Google Sign-In needs GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET configured on the backend server (.env).'
-      );
-    }
+      const safeNext =
+        typeof redirectTarget === 'string' && redirectTarget.startsWith('/')
+          ? redirectTarget
+          : '/dashboard';
 
-    const safeNext =
-      typeof redirectTarget === 'string' && redirectTarget.startsWith('/')
-        ? redirectTarget
-        : '/dashboard';
+      const callbackURL = `${apiBaseUrl}/auth/oauth-success?clientOrigin=${encodeURIComponent(
+        window.location.origin
+      )}&next=${encodeURIComponent(safeNext)}`;
 
-    const callbackURL = `${apiBaseUrl}/auth/oauth-success?clientOrigin=${encodeURIComponent(
-      window.location.origin
-    )}&next=${encodeURIComponent(safeNext)}`;
+      const result = await authClient.signIn.social({
+        provider: 'google',
+        callbackURL,
+        errorCallbackURL: `${window.location.origin}/login`,
+      });
 
-    const result = await authClient.signIn.social({
-      provider: 'google',
-      callbackURL,
-      errorCallbackURL: `${window.location.origin}/login`,
-    });
+      if (result?.error) {
+        throw new Error(result.error.message || 'Failed to initiate Google sign-in.');
+      }
+    },
+    [googleAuth]
+  );
 
-    if (result?.error) {
-      throw new Error(result.error.message || 'Failed to initiate Google sign-in.');
-    }
-  }, [googleAuthEnabled]);
+  const loginWithGoogleIdToken = useCallback(
+    async (idToken) => {
+      if (!idToken) {
+        throw new Error('Missing Google credential ID token.');
+      }
+      const res = await authClient.$fetch('/one-tap/callback', {
+        method: 'POST',
+        body: { idToken },
+      });
+      if (res?.error) {
+        throw new Error(res.error.message || 'Google authentication failed.');
+      }
+      return refreshProfile();
+    },
+    [refreshProfile]
+  );
 
   const completeOAuthCallback = useCallback(
     async (ott) => {
@@ -149,10 +172,12 @@ export function AuthProvider({ children }) {
       value={{
         user,
         loading,
-        googleAuthEnabled,
+        googleAuth,
+        googleAuthEnabled: googleAuth.enabled,
         registerDonor,
         loginUser,
         loginWithGoogle,
+        loginWithGoogleIdToken,
         completeOAuthCallback,
         updateUserProfile,
         refreshProfile,
