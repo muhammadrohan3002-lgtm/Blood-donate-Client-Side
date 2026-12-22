@@ -7,6 +7,7 @@ import { useAuth } from '../context/AuthContext';
 import { BLOOD_GROUPS, DISTRICTS, getUpazilasByDistrict } from '../data/bangladeshGeo';
 import { getErrorMessage, uploadAvatarToImgBB } from '../lib/api';
 import { DEFAULT_AVATAR } from '../lib/utils';
+import { GoogleSignInButton } from '../components/auth/GoogleSignInButton';
 import { useDynamicTitle } from '../components/common/DynamicTitle';
 import { Card, CardContent } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
@@ -314,6 +315,20 @@ export function RegisterPage() {
                 </Button>
               </div>
             </form>
+
+            <div className="my-5 flex items-center gap-3">
+              <div className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
+              <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                or sign up instantly
+              </span>
+              <div className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
+            </div>
+
+            <GoogleSignInButton
+              label="Continue with Google"
+              redirectTarget="/dashboard"
+              disabled={submitting || uploadingAvatar}
+            />
 
             <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
               Already registered?{' '}

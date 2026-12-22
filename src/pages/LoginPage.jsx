@@ -1,10 +1,11 @@
-import { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Eye, EyeOff, Lock, LogIn, Mail } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 import { getErrorMessage } from '../lib/api';
+import { GoogleSignInButton } from '../components/auth/GoogleSignInButton';
 import { useDynamicTitle } from '../components/common/DynamicTitle';
 import { Card, CardContent } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
@@ -15,6 +16,7 @@ export function LoginPage() {
   const { loginUser } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  const [searchParams] = useSearchParams();
   const redirectTarget = location.state?.from?.pathname
     ? `${location.state.from.pathname}${location.state.from.search || ''}`
     : '/dashboard';
@@ -24,6 +26,13 @@ export function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [formError, setFormError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    const oauthErr = searchParams.get('error');
+    if (oauthErr) {
+      setFormError(oauthErr);
+    }
+  }, [searchParams]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -117,6 +126,20 @@ export function LoginPage() {
                 </Button>
               </div>
             </form>
+
+            <div className="my-5 flex items-center gap-3">
+              <div className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
+              <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                or continue with
+              </span>
+              <div className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
+            </div>
+
+            <GoogleSignInButton
+              label="Continue with Google"
+              redirectTarget={redirectTarget}
+              disabled={submitting}
+            />
 
             <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
               New to RedPulse?{' '}

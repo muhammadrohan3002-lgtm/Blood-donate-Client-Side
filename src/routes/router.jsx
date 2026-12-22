@@ -11,6 +11,7 @@ import { SearchPage } from '../pages/SearchPage';
 import { FundingPage } from '../pages/FundingPage';
 import { LoginPage } from '../pages/LoginPage';
 import { RegisterPage } from '../pages/RegisterPage';
+import { OAuthCallbackPage } from '../pages/OAuthCallbackPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
 import { ErrorPage } from '../pages/ErrorPage';
 import { DashboardHomePage } from '../pages/dashboard/DashboardHomePage';
@@ -61,6 +62,10 @@ export const router = createBrowserRouter([
             <RegisterPage />
           </GuestRoute>
         ),
+      },
+      {
+        path: 'oauth-callback',
+        element: <OAuthCallbackPage />,
       },
     ],
   },
