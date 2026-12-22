@@ -4,6 +4,7 @@ RedPulse is a full-stack community blood donation management platform built to c
 
 ## Key Features
 
+- **Better Auth Authentication (Email/Password + Google OAuth)**: Unified sign-up, login, Google OAuth, and cross-origin Bearer/OTT session restoration powered by `better-auth`. First-time Google users can immediately access their dashboard and update their blood group/location in Profile.
 - **Role-Based Dashboards (`Donor`, `Volunteer`, `Admin`)**:
   - **Donors**: Create, edit, delete, and manage donation requests (`pending`, `inprogress`, `done`, `canceled`), view 3 latest appeals on Dashboard Home, paginate/filter My Donation Requests, and edit profile details. Blocked accounts are automatically prevented from posting new requests.
   - **Admins**: Monitor total donors, collected funding, and request analytics (`Daily / Weekly / Monthly` charts via Recharts), manage all users (Block, Unblock, Make Volunteer, Make Admin) with status filters and pagination, and oversee all blood donation requests.
@@ -17,6 +18,7 @@ RedPulse is a full-stack community blood donation management platform built to c
 
 - `react` & `react-dom`
 - `react-router-dom`
+- `better-auth`
 - `axios`
 - `tailwindcss` / `clsx` / `tailwind-merge`
 - `framer-motion`

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import { ArrowRight, Droplets, FilePlus2, HandCoins, Users } from 'lucide-react';
+import { AlertCircle, ArrowRight, Droplets, FilePlus2, HandCoins, Users } from 'lucide-react';
 import { apiClient, getErrorMessage } from '../../lib/api';
 import { useAuth } from '../../context/AuthContext';
 import { useDynamicTitle } from '../../components/common/DynamicTitle';
@@ -93,6 +93,26 @@ export function DashboardHomePage() {
             : 'Thank you for being an active life-saver in our donor community. Manage your urgent blood appeals below.'}
         </p>
       </div>
+
+      {(!user?.bloodGroup || !user?.district || !user?.upazila) && (
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-amber-200 dark:border-amber-800/60 bg-amber-50 dark:bg-amber-950/30 p-4 text-sm text-amber-900 dark:text-amber-200">
+          <div className="flex items-start gap-3">
+            <AlertCircle className="h-5 w-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+            <div>
+              <p className="font-bold">Complete your donor profile</p>
+              <p className="mt-0.5 text-xs text-amber-800 dark:text-amber-300">
+                Add your blood group, district, and upazila so patients near you can find you in Search Donors.
+              </p>
+            </div>
+          </div>
+          <Link to="/dashboard/profile" className="shrink-0">
+            <Button size="sm" variant="primary">
+              Complete Profile
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Button>
+          </Link>
+        </div>
+      )}
 
       {isStaff ? (
         <>
