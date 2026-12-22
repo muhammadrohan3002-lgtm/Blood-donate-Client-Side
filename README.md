@@ -1,0 +1,47 @@
+# RedPulse — Blood Donation Platform (Client)
+
+RedPulse is a full-stack community blood donation management platform built to connect blood donors with patients across all 64 districts and 497 upazilas of Bangladesh. It features role-based dashboards for Donors, Volunteers, and Administrators, real-time blood request lifecycle tracking, Stripe community funding, donor PDF directory export, and analytics charts.
+
+## Key Features
+
+- **Role-Based Dashboards (`Donor`, `Volunteer`, `Admin`)**:
+  - **Donors**: Create, edit, delete, and manage donation requests (`pending`, `inprogress`, `done`, `canceled`), view 3 latest appeals on Dashboard Home, paginate/filter My Donation Requests, and edit profile details. Blocked accounts are automatically prevented from posting new requests.
+  - **Admins**: Monitor total donors, collected funding, and request analytics (`Daily / Weekly / Monthly` charts via Recharts), manage all users (Block, Unblock, Make Volunteer, Make Admin) with status filters and pagination, and oversee all blood donation requests.
+  - **Volunteers**: View platform statistics and charts, paginate and filter all donation requests, and update request fulfillment statuses without destructive edit/delete access.
+- **Public Blood Donor Search & PDF Export**: Filter donors by blood group (`A+` through `O-`), district, and upazila with one-click printable PDF export via `jsPDF`.
+- **Public Pending Requests & Private Donate Flow**: Guests can browse pending appeals; logged-in users can view full patient/hospital details and confirm blood donations via a modal that transitions requests to `inprogress`.
+- **Stripe Funding Portal**: Private funding directory with Stripe `CardElement` payment intent processing and paginated donor contribution history.
+- **Modern UX**: Responsive sidebar dashboard, Framer Motion animations, Dark/Light mode toggle persisted in `localStorage`, ImgBB avatar uploads during registration and profile updates, and custom toast/modal feedback (zero browser alert/confirm popups).
+
+## Tech Stack & NPM Packages
+
+- `react` & `react-dom`
+- `react-router-dom`
+- `axios`
+- `tailwindcss` / `clsx` / `tailwind-merge`
+- `framer-motion`
+- `lucide-react`
+- `react-hot-toast`
+- `recharts`
+- `jspdf`
+- `@stripe/stripe-js` & `@stripe/react-stripe-js`
+
+## Environment Variables
+
+Copy `.env.example` to `.env`:
+
+```env
+VITE_PORT=5174
+VITE_API_URL=http://localhost:5001
+VITE_IMGBB_API_KEY=your_imgbb_api_key
+VITE_STRIPE_PK=pk_test_your_stripe_publishable_key
+```
+
+## Scripts
+
+```bash
+npm install
+npm run dev
+npm run build
+npm run preview
+```
