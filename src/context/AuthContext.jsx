@@ -55,6 +55,7 @@ export function AuthProvider({ children }) {
       name: payload.name,
       email: payload.email,
       password: payload.password,
+      confirm_password: payload.confirm_password,
       image: payload.avatar || '',
       bloodGroup: payload.bloodGroup,
       district: payload.district,

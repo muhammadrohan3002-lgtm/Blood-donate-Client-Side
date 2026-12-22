@@ -26,8 +26,8 @@ export function Navbar() {
     return () => document.removeEventListener('mousedown', onOutside);
   }, []);
 
-  const handleLogout = () => {
-    logoutUser();
+  const handleLogout = async () => {
+    await logoutUser();
     setDropdownOpen(false);
     setMobileOpen(false);
     toast.success('Signed out of RedPulse successfully.');

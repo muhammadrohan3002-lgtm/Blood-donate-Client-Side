@@ -57,8 +57,8 @@ export function DashboardLayout() {
     });
   }
 
-  const handleLogout = () => {
-    logoutUser();
+  const handleLogout = async () => {
+    await logoutUser();
     setSidebarOpen(false);
     navigate('/login');
   };
