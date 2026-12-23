@@ -1,16 +1,64 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Droplet, HeartPulse, Search, ShieldCheck, UserPlus } from 'lucide-react';
+import { Droplet, HandCoins, HeartPulse, Search, ShieldCheck, UserPlus, Users } from 'lucide-react';
+import { apiClient } from '../../lib/api';
 import { Button } from '../ui/Button';
 import { Badge } from '../ui/Badge';
 
-const HIGHLIGHTS = [
-  { label: 'Verified Blood Groups', value: '8 Groups (A+ to O-)' },
-  { label: 'Nationwide Reach', value: '64 Districts Covered' },
-  { label: 'Direct Donor Match', value: 'Instant Contact Desk' },
-];
-
 export function BannerSection() {
+  const [stats, setStats] = useState({
+    activeDonors: 0,
+    totalFunding: 0,
+    totalRequests: 0,
+  });
+  const [loadingStats, setLoadingStats] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    apiClient
+      .get('/stats/public')
+      .then(({ data }) => {
+        if (!active || !data) return;
+        setStats({
+          activeDonors: Number(data.activeDonors || 0),
+          totalFunding: Number(data.totalFunding || 0),
+          totalRequests: Number(data.totalRequests || 0),
+        });
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (active) setLoadingStats(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const metricCards = [
+    {
+      label: 'Active Donors',
+      value: loadingStats ? '...' : stats.activeDonors.toLocaleString(),
+      icon: Users,
+      accent: 'text-rose-400',
+    },
+    {
+      label: 'Total Funding',
+      value: loadingStats
+        ? '...'
+        : `$${stats.totalFunding.toLocaleString(undefined, { maximumFractionDigits: 2 })}`,
+      icon: HandCoins,
+      accent: 'text-emerald-400',
+    },
+    {
+      label: 'Total Requests',
+      value: loadingStats ? '...' : stats.totalRequests.toLocaleString(),
+      icon: Droplet,
+      accent: 'text-sky-400',
+    },
+  ];
+
   return (
     <section className="relative overflow-hidden bg-slate-950 text-white border-b border-slate-800">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(220,38,38,0.28),_transparent_55%)]" />
@@ -56,15 +104,21 @@ export function BannerSection() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
-              {HIGHLIGHTS.map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-2xl border border-slate-800 bg-slate-900/80 px-4 py-3.5"
-                >
-                  <p className="text-xs text-slate-400">{item.label}</p>
-                  <p className="mt-1 font-display text-sm font-bold text-white">{item.value}</p>
-                </div>
-              ))}
+              {metricCards.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.label}
+                    className="rounded-2xl border border-slate-800 bg-slate-900/80 px-4 py-3.5 flex items-center gap-3"
+                  >
+                    <Icon className={`h-5 w-5 shrink-0 ${item.accent}`} />
+                    <div>
+                      <p className="text-xs text-slate-400">{item.label}</p>
+                      <p className="mt-0.5 font-display text-lg font-bold text-white">{item.value}</p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </motion.div>
 
