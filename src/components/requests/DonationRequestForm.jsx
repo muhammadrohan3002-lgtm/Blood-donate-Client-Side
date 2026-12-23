@@ -115,7 +115,6 @@ export function DonationRequestForm({
           <Label htmlFor="recipient-name">Recipient Name</Label>
           <Input
             id="recipient-name"
-            placeholder="e.g., Tanvir Ahmed"
             value={form.recipientName}
             onChange={handleChange('recipientName')}
             disabled={disabled}
@@ -183,7 +182,6 @@ export function DonationRequestForm({
           <Label htmlFor="hospital-name">Hospital Name</Label>
           <Input
             id="hospital-name"
-            placeholder="e.g., Dhaka Medical College Hospital"
             value={form.hospitalName}
             onChange={handleChange('hospitalName')}
             disabled={disabled}
@@ -194,7 +192,6 @@ export function DonationRequestForm({
           <Label htmlFor="full-address">Full Address Line</Label>
           <Input
             id="full-address"
-            placeholder="e.g., Zahir Raihan Rd, Dhaka"
             value={form.fullAddress}
             onChange={handleChange('fullAddress')}
             disabled={disabled}
@@ -233,7 +230,6 @@ export function DonationRequestForm({
         <Textarea
           id="request-message"
           rows={4}
-          placeholder="Explain why blood is needed in detail (patient ward, urgency, contact guidance)..."
           value={form.requestMessage}
           onChange={handleChange('requestMessage')}
           disabled={disabled}
