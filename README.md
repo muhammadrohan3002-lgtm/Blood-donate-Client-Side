@@ -12,7 +12,7 @@ RedPulse is a full-stack community blood donation management platform built to c
 - **Home Page Impact Banner**: Displays live database counters for Active Donors, Total Funding, and Total Requests alongside featured platform workflows and Contact Us messaging.
 - **Public Blood Donor Search & PDF Export**: Keeps donor listings hidden initially and searches by blood group (`A+` through `O-`), district, and upazila with one-click printable PDF export via `jsPDF`.
 - **Public Pending Requests & Private Donate Flow**: Guests browse pending appeals; logged-in users view full patient/hospital details and confirm blood donations via a modal that transitions requests to `inprogress`.
-- **Stripe Funding Portal**: Private funding directory with Stripe `CardElement` payment intent processing and paginated donor contribution history.
+- **Stripe Funding Portal**: Private funding directory featuring a "Make a Contribution" modal, Stripe Hosted Checkout redirect flow, backend session verification, and paginated donor contribution history.
 - **Modern UX**: Responsive sidebar dashboard (no top navbar in dashboard), Framer Motion animations, Dark/Light mode toggle persisted in `localStorage`, ImgBB avatar uploads, and custom toast/modal feedback (zero browser alert/confirm popups).
 
 ## Tech Stack & NPM Packages
@@ -26,7 +26,6 @@ RedPulse is a full-stack community blood donation management platform built to c
 - `react-hot-toast`
 - `recharts`
 - `jspdf`
-- `@stripe/stripe-js` & `@stripe/react-stripe-js`
 
 ## Environment Variables
 
@@ -36,7 +35,6 @@ Copy `.env.example` to `.env`:
 VITE_PORT=5174
 VITE_API_URL=http://localhost:5001
 VITE_IMGBB_API_KEY=your_imgbb_api_key
-VITE_STRIPE_PK=pk_test_your_stripe_publishable_key
 ```
 
 ## Scripts
