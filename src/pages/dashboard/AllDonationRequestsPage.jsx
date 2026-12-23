@@ -25,22 +25,32 @@ export function AllDonationRequestsPage() {
   const [requests, setRequests] = useState([]);
   const [status, setStatus] = useState('');
   const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(5);
   const [totalPages, setTotalPages] = useState(1);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState('');
 
-  const fetchAllRequests = async (targetPage = page, targetStatus = status) => {
+  const fetchAllRequests = async (
+    targetPage = page,
+    targetStatus = status,
+    targetLimit = limit
+  ) => {
     setLoading(true);
     try {
       const { data } = await apiClient.get('/donation-requests', {
         params: {
           page: targetPage,
-          limit: 8,
+          limit: targetLimit,
           ...(targetStatus ? { status: targetStatus } : {}),
         },
       });
-      setRequests(data.requests || []);
+      const fetched = data.requests || [];
+      if (fetched.length === 0 && targetPage > 1) {
+        setPage(targetPage - 1);
+        return;
+      }
+      setRequests(fetched);
       setTotal(data.total || 0);
       setTotalPages(data.totalPages || 1);
     } catch (err) {
@@ -51,8 +61,8 @@ export function AllDonationRequestsPage() {
   };
 
   useEffect(() => {
-    fetchAllRequests(page, status);
-  }, [page, status]);
+    fetchAllRequests(page, status, limit);
+  }, [page, status, limit]);
 
   const handleStatusChange = async (id, nextStatus) => {
     setBusyId(id);
@@ -75,7 +85,7 @@ export function AllDonationRequestsPage() {
     try {
       await apiClient.delete(`/donation-requests/${id}`);
       toast.success('Donation request deleted.');
-      await fetchAllRequests(page, status);
+      await fetchAllRequests(page, status, limit);
     } catch (err) {
       toast.error(getErrorMessage(err, 'Failed to delete donation request.'));
     } finally {
@@ -84,20 +94,20 @@ export function AllDonationRequestsPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="max-w-5xl mx-auto py-3 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-crimson-600 dark:text-crimson-400">
             <Droplets className="h-3.5 w-3.5" />
             Platform Operations ({total})
           </span>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">
-            All Blood Donation Requests
+          <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">
+            All Blood <span className="text-crimson-600 dark:text-crimson-400">Requests</span>
           </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             {isAdmin
-              ? 'Full administrative oversight to view, edit, delete, and update any request status.'
-              : 'Volunteer view: monitor requests and update donation fulfillment statuses.'}
+              ? 'Manage all user blood donation requests, statuses, edits, and deletions.'
+              : 'Monitor platform requests and update donation fulfillment statuses.'}
           </p>
         </div>
 
@@ -109,6 +119,7 @@ export function AllDonationRequestsPage() {
               setStatus(e.target.value);
               setPage(1);
             }}
+            className="shadow-sm"
           >
             {STATUS_FILTERS.map((opt) => (
               <option key={opt.value} value={opt.value}>
@@ -137,6 +148,12 @@ export function AllDonationRequestsPage() {
             totalPages={totalPages}
             onPageChange={setPage}
             totalItems={total}
+            limit={limit}
+            onLimitChange={(nextLimit) => {
+              setLimit(nextLimit);
+              setPage(1);
+            }}
+            limitOptions={[3, 5, 10, 20]}
             showAlways
           />
         </>

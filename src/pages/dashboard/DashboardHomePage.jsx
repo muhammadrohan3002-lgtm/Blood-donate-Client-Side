@@ -96,7 +96,7 @@ export function DashboardHomePage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             <StatCard
               icon={Users}
-              label="Total Registered Donors"
+              label="Total Users (Donors)"
               value={stats?.totalDonors ?? 0}
               accent="bg-rose-50 dark:bg-rose-950/50 text-crimson-600 dark:text-crimson-400"
             />

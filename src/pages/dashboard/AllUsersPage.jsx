@@ -22,19 +22,24 @@ export function AllUsersPage() {
   const [users, setUsers] = useState([]);
   const [status, setStatus] = useState('');
   const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(5);
   const [totalPages, setTotalPages] = useState(1);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState('');
   const [openMenuId, setOpenMenuId] = useState('');
 
-  const fetchUsers = async (targetPage = page, targetStatus = status) => {
+  const fetchUsers = async (
+    targetPage = page,
+    targetStatus = status,
+    targetLimit = limit
+  ) => {
     setLoading(true);
     try {
       const { data } = await apiClient.get('/users', {
         params: {
           page: targetPage,
-          limit: 8,
+          limit: targetLimit,
           ...(targetStatus ? { status: targetStatus } : {}),
         },
       });
@@ -49,8 +54,8 @@ export function AllUsersPage() {
   };
 
   useEffect(() => {
-    fetchUsers(page, status);
-  }, [page, status]);
+    fetchUsers(page, status, limit);
+  }, [page, status, limit]);
 
   useEffect(() => {
     const closeMenus = () => setOpenMenuId('');
@@ -63,7 +68,11 @@ export function AllUsersPage() {
     setOpenMenuId('');
     try {
       const { data } = await apiClient.patch(`/users/${userId}/status`, { status: nextStatus });
-      setUsers((prev) => prev.map((u) => (u._id === userId ? data.user : u)));
+      if (status && data.user.status !== status) {
+        await fetchUsers(page, status, limit);
+      } else {
+        setUsers((prev) => prev.map((u) => (u._id === userId ? data.user : u)));
+      }
       toast.success(data.message || `User ${nextStatus}.`);
     } catch (err) {
       toast.error(getErrorMessage(err, 'Failed to update user status.'));
@@ -87,17 +96,17 @@ export function AllUsersPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="max-w-5xl mx-auto py-3 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-crimson-600 dark:text-crimson-400">
             <Users className="h-3.5 w-3.5" />
             Admin Directory ({total})
           </span>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">
-            All Users
+          <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">
+            All <span className="text-crimson-600 dark:text-crimson-400">Users</span>
           </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Manage registered donors, promote volunteers or admins, and moderate account status.
           </p>
         </div>
@@ -110,6 +119,7 @@ export function AllUsersPage() {
               setStatus(e.target.value);
               setPage(1);
             }}
+            className="shadow-sm"
           >
             {STATUS_FILTER_OPTIONS.map((opt) => (
               <option key={opt.value} value={opt.value}>
@@ -123,21 +133,25 @@ export function AllUsersPage() {
       {loading ? (
         <Spinner label="Loading user directory..." />
       ) : users.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 py-14 text-center text-sm text-slate-500 dark:text-slate-400">
+        <div className="rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 py-14 text-center text-sm text-slate-500 dark:text-slate-400 shadow-sm">
           No users match this filter.
         </div>
       ) : (
         <>
-          <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 pb-2 shadow-md shadow-slate-200/70 dark:shadow-slate-950/60">
-            <table className="min-w-full divide-y divide-slate-200 dark:divide-slate-800 text-sm">
-              <thead className="bg-slate-50 dark:bg-slate-950/60 text-left text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <div
+            className={`overflow-x-auto rounded-3xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.12)] dark:shadow-[0_24px_60px_-15px_rgba(0,0,0,0.65)] ${
+              users.length <= 2 ? 'min-h-[260px]' : 'pb-4'
+            }`}
+          >
+            <table className="min-w-full divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+              <thead className="bg-slate-50/70 dark:bg-slate-950/60 text-left text-[11px] font-bold uppercase tracking-widest text-slate-400">
                 <tr>
-                  <th className="px-4 py-3.5">User</th>
-                  <th className="px-4 py-3.5">Email</th>
-                  <th className="px-4 py-3.5">Blood &amp; Area</th>
-                  <th className="px-4 py-3.5">Role</th>
-                  <th className="px-4 py-3.5">Status</th>
-                  <th className="px-4 py-3.5 text-right">Actions</th>
+                  <th className="px-5 py-4">User</th>
+                  <th className="px-4 py-4">Email</th>
+                  <th className="px-4 py-4">Blood &amp; Area</th>
+                  <th className="px-4 py-4">Role</th>
+                  <th className="px-4 py-4">Status</th>
+                  <th className="px-5 py-4 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
@@ -149,13 +163,16 @@ export function AllUsersPage() {
                   return (
                     <tr
                       key={item._id}
-                      className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors"
+                      className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors"
                     >
-                      <td className="px-4 py-3.5">
+                      <td className="px-5 py-4">
                         <div className="flex items-center gap-3">
                           <img
                             src={item.avatar || DEFAULT_AVATAR}
                             alt={item.name}
+                            onError={(e) => {
+                              e.currentTarget.src = DEFAULT_AVATAR;
+                            }}
                             className="h-10 w-10 rounded-full object-cover ring-1 ring-slate-200 dark:ring-slate-700 shrink-0"
                           />
                           <div>
@@ -170,10 +187,10 @@ export function AllUsersPage() {
                           </div>
                         </div>
                       </td>
-                      <td className="px-4 py-3.5 text-slate-600 dark:text-slate-300">
+                      <td className="px-4 py-4 text-slate-600 dark:text-slate-300">
                         {item.email}
                       </td>
-                      <td className="px-4 py-3.5 text-xs text-slate-600 dark:text-slate-300">
+                      <td className="px-4 py-4 text-xs text-slate-600 dark:text-slate-300">
                         <span className="font-bold text-crimson-600 dark:text-crimson-400 mr-1.5">
                           {item.bloodGroup || '—'}
                         </span>
@@ -182,15 +199,15 @@ export function AllUsersPage() {
                           {item.upazila ? `, ${item.upazila}` : ''}
                         </span>
                       </td>
-                      <td className="px-4 py-3.5">
+                      <td className="px-4 py-4">
                         <Badge tone={item.role === 'admin' ? 'crimson' : item.role === 'volunteer' ? 'info' : 'neutral'}>
                           {item.role}
                         </Badge>
                       </td>
-                      <td className="px-4 py-3.5">
+                      <td className="px-4 py-4">
                         <Badge tone={getStatusBadgeTone(item.status)}>{item.status}</Badge>
                       </td>
-                      <td className="px-4 py-3.5 text-right relative">
+                      <td className="px-5 py-4 text-right relative">
                         <button
                           type="button"
                           disabled={isBusy}
@@ -199,7 +216,7 @@ export function AllUsersPage() {
                             e.stopPropagation();
                             setOpenMenuId((prev) => (prev === item._id ? '' : item._id));
                           }}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-800 dark:hover:text-slate-100 transition"
                         >
                           <MoreVertical className="h-4 w-4" />
                         </button>
@@ -207,7 +224,7 @@ export function AllUsersPage() {
                         {openMenuId === item._id && (
                           <div
                             onClick={(e) => e.stopPropagation()}
-                            className={`absolute right-4 z-30 w-48 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xl py-1.5 text-left ${
+                            className={`absolute right-5 z-30 w-48 rounded-2xl border border-slate-200/90 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xl py-1.5 text-left ${
                               dropUp ? 'bottom-full mb-1' : 'top-full mt-1'
                             }`}
                           >
@@ -269,6 +286,12 @@ export function AllUsersPage() {
             totalPages={totalPages}
             onPageChange={setPage}
             totalItems={total}
+            limit={limit}
+            onLimitChange={(nextLimit) => {
+              setLimit(nextLimit);
+              setPage(1);
+            }}
+            limitOptions={[3, 5, 10, 20]}
             showAlways
           />
         </>
