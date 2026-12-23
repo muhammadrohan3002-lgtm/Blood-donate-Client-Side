@@ -139,7 +139,7 @@ export function AllDonationRequestsPage() {
             onStatusChange={handleStatusChange}
             onDelete={isAdmin ? handleDelete : undefined}
             canEditDelete={isAdmin}
-            canView
+            canView={isAdmin}
             allowStatusDropdown
             busyId={busyId}
             scrollMaxHeight="max-h-[560px]"

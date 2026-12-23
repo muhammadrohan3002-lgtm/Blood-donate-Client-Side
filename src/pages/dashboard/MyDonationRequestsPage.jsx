@@ -147,6 +147,7 @@ export function MyDonationRequestsPage() {
             canEditDelete
             canView
             busyId={busyId}
+            startIndex={(page - 1) * limit}
           />
           <Pagination
             page={page}
