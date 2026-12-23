@@ -109,7 +109,7 @@ export function BannerSection() {
                 return (
                   <div
                     key={item.label}
-                    className="rounded-2xl border border-slate-800 bg-slate-900/80 px-4 py-3.5 flex items-center gap-3"
+                    className="rounded-2xl border border-slate-800 bg-slate-900/80 px-4 py-3.5 flex items-center gap-3 shadow-lg shadow-black/40 hover:shadow-xl hover:shadow-crimson-950/40 hover:border-slate-700 hover:-translate-y-0.5 transition-all duration-200"
                   >
                     <Icon className={`h-5 w-5 shrink-0 ${item.accent}`} />
                     <div>

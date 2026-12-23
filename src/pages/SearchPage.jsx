@@ -89,7 +89,7 @@ export function SearchPage() {
         </p>
       </div>
 
-      <Card className="mb-10 shadow-sm">
+      <Card className="mb-10 shadow-md">
         <CardContent className="p-6">
           <form onSubmit={handleSearch} className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
             <div className="md:col-span-3">
@@ -156,7 +156,7 @@ export function SearchPage() {
       </Card>
 
       {!hasSearched ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-12 text-center">
+        <div className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-12 text-center shadow-sm">
           <p className="font-display text-lg font-bold text-slate-900 dark:text-white">Ready to Search</p>
           <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
             Choose a blood group and location above, then press Search to display matching active donors.
@@ -165,7 +165,7 @@ export function SearchPage() {
       ) : loading ? (
         <Spinner label="Searching active donors..." />
       ) : donors.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-12 text-center">
+        <div className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-12 text-center shadow-sm">
           <p className="font-display text-lg font-bold text-slate-900 dark:text-white">No Matching Donors Found</p>
           <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
             Try widening your district/upazila selection or browsing all active blood donation requests.
@@ -174,7 +174,7 @@ export function SearchPage() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {donors.map((donor) => (
-            <Card key={donor._id} className="h-full flex flex-col">
+            <Card key={donor._id} className="h-full flex flex-col hover:shadow-xl hover:-translate-y-0.5 hover:border-crimson-300 dark:hover:border-crimson-900 transition-all duration-200">
               <CardContent className="flex-1 flex flex-col gap-4">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">

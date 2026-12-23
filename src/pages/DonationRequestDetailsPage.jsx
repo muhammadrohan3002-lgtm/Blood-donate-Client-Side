@@ -102,7 +102,7 @@ export function DonationRequestDetailsPage() {
         </Badge>
       </div>
 
-      <Card>
+      <Card className="shadow-lg">
         <CardContent className="p-6 sm:p-8 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100 dark:border-slate-800">
             <div>
@@ -138,7 +138,7 @@ export function DonationRequestDetailsPage() {
             <DetailRow icon={Clock} label="Donation Time" value={request.donationTime} />
           </div>
 
-          <div className="rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4">
+          <div className="rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
               Full Address
             </p>
@@ -147,7 +147,7 @@ export function DonationRequestDetailsPage() {
             </p>
           </div>
 
-          <div className="rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4">
+          <div className="rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
               Request Message
             </p>
@@ -215,7 +215,7 @@ export function DonationRequestDetailsPage() {
 
 function DetailRow({ icon: Icon, label, value }) {
   return (
-    <div className="flex items-start gap-3 rounded-xl border border-slate-100 dark:border-slate-800 p-3.5">
+    <div className="flex items-start gap-3 rounded-xl border border-slate-100 dark:border-slate-800 p-3.5 shadow-sm bg-white dark:bg-slate-900/60">
       <Icon className="h-4 w-4 text-crimson-500 shrink-0 mt-0.5" />
       <div>
         <p className="text-xs font-medium text-slate-500 dark:text-slate-400">{label}</p>

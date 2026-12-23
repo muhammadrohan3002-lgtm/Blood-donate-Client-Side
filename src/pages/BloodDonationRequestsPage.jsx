@@ -87,7 +87,7 @@ export function BloodDonationRequestsPage() {
         <>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {requests.map((item) => (
-              <Card key={item._id} className="flex flex-col hover:shadow-md transition-shadow">
+              <Card key={item._id} className="flex flex-col hover:shadow-xl hover:-translate-y-0.5 hover:border-crimson-300 dark:hover:border-crimson-900 transition-all duration-200">
                 <CardContent className="flex-1 flex flex-col justify-between gap-4">
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-3">

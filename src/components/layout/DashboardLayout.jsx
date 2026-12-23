@@ -89,7 +89,7 @@ export function DashboardLayout() {
           </button>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-3.5 flex items-center gap-3">
+        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-3.5 flex items-center gap-3 shadow-sm">
           <img
             src={user?.avatar || DEFAULT_AVATAR}
             alt={user?.name || 'User'}

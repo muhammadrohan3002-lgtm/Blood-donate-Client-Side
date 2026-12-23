@@ -165,7 +165,7 @@ export function DashboardHomePage() {
 
 function StatCard({ icon: Icon, label, value, accent }) {
   return (
-    <Card>
+    <Card className="hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200">
       <CardContent className="p-6 flex items-center gap-4">
         <div className={`h-14 w-14 rounded-2xl grid place-items-center shrink-0 ${accent}`}>
           <Icon className="h-7 w-7" />

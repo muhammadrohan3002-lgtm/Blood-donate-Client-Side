@@ -44,7 +44,7 @@ export function ContactUsSection() {
             </div>
 
             <div className="space-y-4 text-sm">
-              <div className="flex items-start gap-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-4">
+              <div className="flex items-start gap-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-4 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-crimson-50 dark:bg-crimson-950/60 text-crimson-600 dark:text-crimson-400 shrink-0">
                   <PhoneCall className="h-5 w-5" />
                 </span>
@@ -54,7 +54,7 @@ export function ContactUsSection() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-4">
+              <div className="flex items-start gap-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-4 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-crimson-50 dark:bg-crimson-950/60 text-crimson-600 dark:text-crimson-400 shrink-0">
                   <Mail className="h-5 w-5" />
                 </span>
@@ -64,7 +64,7 @@ export function ContactUsSection() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-4">
+              <div className="flex items-start gap-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-4 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-crimson-50 dark:bg-crimson-950/60 text-crimson-600 dark:text-crimson-400 shrink-0">
                   <MapPin className="h-5 w-5" />
                 </span>
@@ -80,7 +80,7 @@ export function ContactUsSection() {
           </div>
 
           <div className="lg:col-span-7">
-            <Card className="shadow-lg">
+            <Card className="shadow-xl shadow-slate-200/80 dark:shadow-slate-950/70">
               <CardContent className="p-6 sm:p-8">
                 <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white mb-5">
                   Send a Message to Our Coordinators

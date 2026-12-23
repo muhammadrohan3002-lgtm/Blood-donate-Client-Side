@@ -70,7 +70,7 @@ export function FeaturedSection() {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.3, delay: idx * 0.07 }}
             >
-              <Card className="h-full flex flex-col overflow-hidden hover:border-crimson-300 dark:hover:border-crimson-900 transition">
+              <Card className="h-full flex flex-col overflow-hidden hover:border-crimson-300 dark:hover:border-crimson-900 hover:shadow-xl hover:-translate-y-1 transition-all duration-200">
                 <div className="h-48 w-full overflow-hidden bg-slate-100 dark:bg-slate-800 shrink-0">
                   <img src={item.photo} alt={item.title} className="h-full w-full object-cover" />
                 </div>
@@ -90,7 +90,7 @@ export function FeaturedSection() {
       </div>
 
       {/* Donor Readiness Strip */}
-      <div className="mt-12 rounded-3xl border border-crimson-100 dark:border-crimson-900/60 bg-crimson-50/70 dark:bg-crimson-950/20 p-6 sm:p-8">
+      <div className="mt-12 rounded-3xl border border-crimson-100 dark:border-crimson-900/60 bg-crimson-50/70 dark:bg-crimson-950/20 p-6 sm:p-8 shadow-md shadow-crimson-100/60 dark:shadow-slate-950/60">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-3">
             <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
