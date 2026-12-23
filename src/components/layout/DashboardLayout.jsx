@@ -31,15 +31,17 @@ export function DashboardLayout() {
     { to: '/dashboard/profile', label: 'My Profile', icon: UserCircle2 },
   ];
 
-  const roleNav = [];
-  if (user?.role === 'donor') {
-    roleNav.push(
+  const donationsNav = [];
+  const managementNav = [];
+
+  if (user?.role === 'donor' || user?.role === 'admin') {
+    donationsNav.push(
       { to: '/dashboard/my-donation-requests', label: 'My Requests', icon: ListChecks },
       { to: '/dashboard/create-donation-request', label: 'Create Request', icon: FilePlus2 }
     );
   }
   if (user?.role === 'admin') {
-    roleNav.push(
+    managementNav.push(
       { to: '/dashboard/all-users', label: 'All Users', icon: Users },
       {
         to: '/dashboard/all-blood-donation-request',
@@ -49,7 +51,7 @@ export function DashboardLayout() {
     );
   }
   if (user?.role === 'volunteer') {
-    roleNav.push({
+    managementNav.push({
       to: '/dashboard/all-blood-donation-request',
       label: 'All Blood Requests',
       icon: Droplets,
@@ -139,13 +141,37 @@ export function DashboardLayout() {
             </div>
           </div>
 
-          {roleNav.length > 0 && (
+          {donationsNav.length > 0 && (
             <div>
               <p className="px-3.5 mb-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                {user?.role === 'donor' ? 'Donations' : 'Management'}
+                Donations
               </p>
               <div className="space-y-1">
-                {roleNav.map((item) => {
+                {donationsNav.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <NavLink
+                      key={item.to}
+                      to={item.to}
+                      onClick={() => setSidebarOpen(false)}
+                      className={navLinkClasses}
+                    >
+                      <Icon className="h-4 w-4 shrink-0" />
+                      <span>{item.label}</span>
+                    </NavLink>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {managementNav.length > 0 && (
+            <div>
+              <p className="px-3.5 mb-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                Management
+              </p>
+              <div className="space-y-1">
+                {managementNav.map((item) => {
                   const Icon = item.icon;
                   return (
                     <NavLink

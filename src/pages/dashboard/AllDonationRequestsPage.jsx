@@ -25,7 +25,7 @@ export function AllDonationRequestsPage() {
   const [requests, setRequests] = useState([]);
   const [status, setStatus] = useState('');
   const [page, setPage] = useState(1);
-  const [limit, setLimit] = useState(10);
+  const [limit, setLimit] = useState(20);
   const [totalPages, setTotalPages] = useState(1);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -142,7 +142,7 @@ export function AllDonationRequestsPage() {
             canView
             allowStatusDropdown
             busyId={busyId}
-            scrollMaxHeight="max-h-[340px] sm:max-h-[390px]"
+            scrollMaxHeight="max-h-[560px]"
             startIndex={(page - 1) * limit}
           />
           <Pagination
@@ -155,7 +155,7 @@ export function AllDonationRequestsPage() {
               setLimit(nextLimit);
               setPage(1);
             }}
-            limitOptions={[5, 10, 20, 50]}
+            limitOptions={[10, 20, 50]}
             showAlways
           />
         </>

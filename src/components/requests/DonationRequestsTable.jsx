@@ -68,7 +68,7 @@ export function DonationRequestsTable({
           scrollMaxHeight
             ? `overflow-auto table-scrollbar ${scrollMaxHeight}`
             : 'overflow-x-auto'
-        } ${requests.length <= 2 ? 'min-h-[270px]' : 'pb-4'}`}
+        } ${requests.length <= 3 ? 'min-h-[340px]' : 'pb-6'}`}
       >
         <table className="min-w-full divide-y divide-slate-100 dark:divide-slate-800 text-sm">
           <thead
@@ -189,23 +189,7 @@ export function DonationRequestsTable({
                         </>
                       )}
 
-                      {allowStatusDropdown && onStatusChange && (
-                        <select
-                          aria-label={`Change status for ${item.recipientName}`}
-                          value={item.donationStatus}
-                          disabled={isBusy}
-                          onChange={(e) => onStatusChange(item._id, e.target.value)}
-                          className="h-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-crimson-500/50"
-                        >
-                          {ALL_STATUSES.map((st) => (
-                            <option key={st} value={st}>
-                              {st}
-                            </option>
-                          ))}
-                        </select>
-                      )}
-
-                      {hasMenuActions && (
+                      {hasMenuActions || (allowStatusDropdown && onStatusChange) ? (
                         <button
                           type="button"
                           disabled={isBusy}
@@ -218,16 +202,48 @@ export function DonationRequestsTable({
                         >
                           <MoreVertical className="h-4 w-4" />
                         </button>
-                      )}
+                      ) : null}
                     </div>
 
-                    {openMenuId === item._id && hasMenuActions && (
+                    {openMenuId === item._id && (hasMenuActions || (allowStatusDropdown && onStatusChange)) && (
                       <div
                         onClick={(e) => e.stopPropagation()}
-                        className={`absolute right-5 z-30 w-44 rounded-2xl border border-slate-200/90 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xl py-1.5 text-left ${
+                        className={`absolute right-5 z-30 w-52 rounded-2xl border border-slate-200/90 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xl py-2 text-left ${
                           dropUp ? 'bottom-full mb-1' : 'top-full mt-1'
                         }`}
                       >
+                        <p className="px-3.5 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                          Control Panel
+                        </p>
+
+                        {allowStatusDropdown && onStatusChange && (
+                          <div className="px-3 py-2 border-y border-slate-100 dark:border-slate-800 mb-1">
+                            <p className="text-[10px] font-semibold text-slate-400 mb-1.5">
+                              Update Status
+                            </p>
+                            <div className="grid grid-cols-2 gap-1">
+                              {ALL_STATUSES.map((st) => (
+                                <button
+                                  key={st}
+                                  type="button"
+                                  disabled={isBusy || item.donationStatus === st}
+                                  onClick={() => {
+                                    setOpenMenuId('');
+                                    onStatusChange(item._id, st);
+                                  }}
+                                  className={`rounded-lg px-2 py-1 text-[11px] font-semibold capitalize transition ${
+                                    item.donationStatus === st
+                                      ? 'bg-crimson-600 text-white'
+                                      : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700'
+                                  }`}
+                                >
+                                  {st}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
                         {canView && (
                           <Link
                             to={`/donation-requests/${item._id}`}
