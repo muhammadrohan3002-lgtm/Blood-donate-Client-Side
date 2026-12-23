@@ -46,7 +46,11 @@ export function RegisterPage() {
     try {
       const url = await uploadAvatarToImgBB(file);
       setAvatar(url);
-      toast.success('Avatar uploaded to ImgBB successfully!');
+      toast.success(
+        url.startsWith('data:')
+          ? 'Avatar image ready! (Add VITE_IMGBB_API_KEY in .env for ImgBB cloud hosting)'
+          : 'Avatar uploaded to ImgBB successfully!'
+      );
     } catch (err) {
       toast.error(getErrorMessage(err));
     } finally {
@@ -162,7 +166,7 @@ export function RegisterPage() {
                     <ImagePlus className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
                     <Input
                       id="reg-avatar"
-                      type="url"
+                      type="text"
                       value={avatar}
                       onChange={(e) => setAvatar(e.target.value)}
                       placeholder="https://i.ibb.co/your-avatar.jpg"

@@ -34,13 +34,42 @@ export function getErrorMessage(error, fallback = 'Something went wrong. Please 
   return fallback;
 }
 
+function compressImageToDataUrl(file, maxSize = 220) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Failed to read selected image file.'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Selected file is not a valid image.'));
+      img.onload = () => {
+        const scale = Math.min(1, maxSize / Math.max(img.width || 1, img.height || 1));
+        const width = Math.max(1, Math.round(img.width * scale));
+        const height = Math.max(1, Math.round(img.height * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          reject(new Error('Canvas context unavailable for image compression.'));
+          return;
+        }
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL('image/jpeg', 0.8));
+      };
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
 /**
- * Uploads an image file to ImgBB using `VITE_IMGBB_API_KEY`.
+ * Uploads an image file to ImgBB using `VITE_IMGBB_API_KEY`,
+ * or compresses to a compact data URL fallback when no key is set locally.
  */
 export async function uploadAvatarToImgBB(file) {
   const apiKey = (import.meta.env.VITE_IMGBB_API_KEY || '').trim();
   if (!apiKey) {
-    throw new Error('ImgBB API key (VITE_IMGBB_API_KEY) is not configured in .env. Paste an image URL instead.');
+    return compressImageToDataUrl(file);
   }
   const formData = new FormData();
   formData.append('image', file);

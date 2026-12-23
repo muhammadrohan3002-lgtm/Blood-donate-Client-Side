@@ -6,7 +6,7 @@ export function cn(...inputs) {
 }
 
 export const DEFAULT_AVATAR =
-  'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=300&q=80';
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='64' fill='%23ffe4e6'/%3E%3Ccircle cx='64' cy='48' r='22' fill='%23e11d48'/%3E%3Cpath d='M24 114c4-22 20-34 40-34s36 12 40 34' fill='%23e11d48'/%3E%3C/svg%3E";
 
 export function formatDisplayDate(value) {
   if (!value) return 'N/A';

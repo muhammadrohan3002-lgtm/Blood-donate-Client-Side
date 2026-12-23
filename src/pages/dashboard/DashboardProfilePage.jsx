@@ -167,7 +167,7 @@ export function DashboardProfilePage() {
                 <div className="flex gap-2">
                   <Input
                     id="profile-avatar"
-                    type="url"
+                    type="text"
                     value={form.avatar}
                     disabled={!isEditing}
                     onChange={(e) => setForm((p) => ({ ...p, avatar: e.target.value }))}
