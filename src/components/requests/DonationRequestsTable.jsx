@@ -27,6 +27,8 @@ export function DonationRequestsTable({
   canView = true,
   allowStatusDropdown = false,
   busyId = '',
+  scrollMaxHeight = '',
+  startIndex = 0,
 }) {
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [deleting, setDeleting] = useState(false);
@@ -62,12 +64,20 @@ export function DonationRequestsTable({
   return (
     <>
       <div
-        className={`overflow-x-auto rounded-3xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.12)] dark:shadow-[0_24px_60px_-15px_rgba(0,0,0,0.65)] ${
-          requests.length <= 2 ? 'min-h-[270px]' : 'pb-4'
-        }`}
+        className={`rounded-3xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.12)] dark:shadow-[0_24px_60px_-15px_rgba(0,0,0,0.65)] ${
+          scrollMaxHeight
+            ? `overflow-auto table-scrollbar ${scrollMaxHeight}`
+            : 'overflow-x-auto'
+        } ${requests.length <= 2 ? 'min-h-[270px]' : 'pb-4'}`}
       >
         <table className="min-w-full divide-y divide-slate-100 dark:divide-slate-800 text-sm">
-          <thead className="bg-slate-50/70 dark:bg-slate-950/60 text-left text-[11px] font-bold uppercase tracking-widest text-slate-400">
+          <thead
+            className={`text-left text-[11px] font-bold uppercase tracking-widest text-slate-400 ${
+              scrollMaxHeight
+                ? 'sticky top-0 z-10 bg-slate-50/95 dark:bg-slate-950/95 backdrop-blur-sm shadow-[0_1px_0_0_rgba(226,232,240,0.8)] dark:shadow-[0_1px_0_0_rgba(30,41,59,0.8)]'
+                : 'bg-slate-50/70 dark:bg-slate-950/60'
+            }`}
+          >
             <tr>
               <th className="px-5 py-4 w-12">#</th>
               <th className="px-4 py-4">Recipient</th>
@@ -83,7 +93,7 @@ export function DonationRequestsTable({
             {requests.map((item, idx) => {
               const isBusy = busyId === item._id;
               const dropUp = requests.length > 2 && idx >= requests.length - 2;
-              const rowNumber = String(idx + 1).padStart(2, '0');
+              const rowNumber = String(startIndex + idx + 1).padStart(2, '0');
               const hasMenuActions = canView || canEditDelete;
 
               return (
