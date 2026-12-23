@@ -264,7 +264,13 @@ export function AllUsersPage() {
             </table>
           </div>
 
-          <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />
+          <Pagination
+            page={page}
+            totalPages={totalPages}
+            onPageChange={setPage}
+            totalItems={total}
+            showAlways
+          />
         </>
       )}
     </div>

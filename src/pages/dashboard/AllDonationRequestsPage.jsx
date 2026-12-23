@@ -132,7 +132,13 @@ export function AllDonationRequestsPage() {
             allowStatusDropdown
             busyId={busyId}
           />
-          <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />
+          <Pagination
+            page={page}
+            totalPages={totalPages}
+            onPageChange={setPage}
+            totalItems={total}
+            showAlways
+          />
         </>
       )}
     </div>

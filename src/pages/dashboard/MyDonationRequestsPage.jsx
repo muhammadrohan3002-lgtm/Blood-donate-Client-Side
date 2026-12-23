@@ -23,21 +23,33 @@ export function MyDonationRequestsPage() {
   const [requests, setRequests] = useState([]);
   const [status, setStatus] = useState('');
   const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(5);
+  const [total, setTotal] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState('');
 
-  const fetchMyRequests = async (targetPage = page, targetStatus = status) => {
+  const fetchMyRequests = async (
+    targetPage = page,
+    targetStatus = status,
+    targetLimit = limit
+  ) => {
     setLoading(true);
     try {
       const { data } = await apiClient.get('/donation-requests/my', {
         params: {
           page: targetPage,
-          limit: 8,
+          limit: targetLimit,
           ...(targetStatus ? { status: targetStatus } : {}),
         },
       });
-      setRequests(data.requests || []);
+      const fetched = data.requests || [];
+      if (fetched.length === 0 && targetPage > 1) {
+        setPage(targetPage - 1);
+        return;
+      }
+      setRequests(fetched);
+      setTotal(data.total || 0);
       setTotalPages(data.totalPages || 1);
     } catch (err) {
       toast.error(getErrorMessage(err, 'Failed to load your donation requests.'));
@@ -47,11 +59,16 @@ export function MyDonationRequestsPage() {
   };
 
   useEffect(() => {
-    fetchMyRequests(page, status);
-  }, [page, status]);
+    fetchMyRequests(page, status, limit);
+  }, [page, status, limit]);
 
   const handleStatusFilter = (e) => {
     setStatus(e.target.value);
+    setPage(1);
+  };
+
+  const handleLimitChange = (nextLimit) => {
+    setLimit(nextLimit);
     setPage(1);
   };
 
@@ -75,7 +92,7 @@ export function MyDonationRequestsPage() {
     try {
       await apiClient.delete(`/donation-requests/${id}`);
       toast.success('Donation request deleted.');
-      await fetchMyRequests(page, status);
+      await fetchMyRequests(page, status, limit);
     } catch (err) {
       toast.error(getErrorMessage(err, 'Failed to delete request.'));
     } finally {
@@ -84,14 +101,14 @@ export function MyDonationRequestsPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="max-w-5xl mx-auto py-3 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-            My Donation Requests
+          <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            My <span className="text-crimson-600 dark:text-crimson-400">Requests</span>
           </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            Track, edit, or manage all blood donation requests you have submitted.
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            Track, filter, edit, or manage all blood donation requests you have submitted.
           </p>
         </div>
 
@@ -101,6 +118,7 @@ export function MyDonationRequestsPage() {
               aria-label="Filter by donation status"
               value={status}
               onChange={handleStatusFilter}
+              className="shadow-sm"
             >
               {STATUS_FILTERS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -110,7 +128,7 @@ export function MyDonationRequestsPage() {
             </Select>
           </div>
           <Link to="/dashboard/create-donation-request">
-            <Button size="md">
+            <Button size="md" className="shadow-md shadow-crimson-600/20">
               <FilePlus2 className="h-4 w-4" />
               New Request
             </Button>
@@ -130,7 +148,16 @@ export function MyDonationRequestsPage() {
             canView
             busyId={busyId}
           />
-          <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />
+          <Pagination
+            page={page}
+            totalPages={totalPages}
+            onPageChange={setPage}
+            totalItems={total}
+            limit={limit}
+            onLimitChange={handleLimitChange}
+            limitOptions={[3, 5, 10, 20]}
+            showAlways
+          />
         </>
       )}
     </div>
