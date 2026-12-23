@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import { ArrowRight, Droplets, FilePlus2, HandCoins, Users } from 'lucide-react';
+import { ArrowRight, Droplets, HandCoins, Users } from 'lucide-react';
 import { apiClient, getErrorMessage } from '../../lib/api';
 import { useAuth } from '../../context/AuthContext';
 import { useDynamicTitle } from '../../components/common/DynamicTitle';
 import { Spinner } from '../../components/common/Spinner';
 import { RequestsAnalyticsChart } from '../../components/dashboard/RequestsAnalyticsChart';
 import { DonationRequestsTable } from '../../components/requests/DonationRequestsTable';
-import { Button } from '../../components/ui/Button';
 import { Card, CardContent } from '../../components/ui/Card';
 
 export function DashboardHomePage() {
@@ -79,18 +78,16 @@ export function DashboardHomePage() {
   if (loading) return <Spinner label="Loading dashboard..." />;
 
   return (
-    <div className="space-y-8">
-      <div className="rounded-3xl bg-gradient-to-r from-crimson-600 to-rose-700 text-white p-6 sm:p-8 shadow-lg">
-        <span className="text-xs font-bold uppercase tracking-widest text-rose-100">
-          Welcome back to RedPulse
-        </span>
-        <h1 className="font-display text-2xl sm:text-3xl font-bold mt-1">
-          Hello, {user?.name}!
+    <div className="max-w-5xl mx-auto py-3 space-y-8">
+      {/* Minimalist Clean Greeting */}
+      <div className="space-y-1.5">
+        <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          Hello, <span className="text-crimson-600 dark:text-crimson-400">{user?.name}!</span>
         </h1>
-        <p className="mt-2 text-sm text-rose-100 max-w-2xl">
+        <p className="text-sm text-slate-500 dark:text-slate-400">
           {isStaff
-            ? `Signed in as ${user?.role}. Monitor community blood demand, donor activity, and platform funding in real time.`
-            : 'Thank you for being an active life-saver in our donor community. Manage your urgent blood appeals below.'}
+            ? `Monitor community blood demand, registered donors, and funding across RedPulse.`
+            : 'Manage your activities and help save lives today.'}
         </p>
       </div>
 
@@ -121,24 +118,7 @@ export function DashboardHomePage() {
         </>
       ) : (
         recentRequests.length > 0 && (
-          <div className="space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">
-                  Recent Donation Requests
-                </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Showing up to 3 of your latest blood donation requests.
-                </p>
-              </div>
-              <Link to="/dashboard/create-donation-request">
-                <Button size="sm">
-                  <FilePlus2 className="h-4 w-4" />
-                  Create Request
-                </Button>
-              </Link>
-            </div>
-
+          <div className="space-y-7">
             <DonationRequestsTable
               requests={recentRequests}
               onStatusChange={handleStatusChange}
@@ -148,12 +128,13 @@ export function DashboardHomePage() {
               busyId={busyId}
             />
 
-            <div className="flex justify-end pt-2">
-              <Link to="/dashboard/my-donation-requests">
-                <Button variant="outline">
-                  View my all request
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
+            <div className="flex justify-center">
+              <Link
+                to="/dashboard/my-donation-requests"
+                className="inline-flex items-center gap-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-crimson-600 dark:hover:bg-crimson-700 px-7 py-3.5 text-xs font-bold uppercase tracking-widest text-white shadow-lg shadow-slate-900/20 dark:shadow-crimson-950/40 hover:-translate-y-0.5 transition-all"
+              >
+                View my all request
+                <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
           </div>
@@ -165,16 +146,16 @@ export function DashboardHomePage() {
 
 function StatCard({ icon: Icon, label, value, accent }) {
   return (
-    <Card className="hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200">
+    <Card className="rounded-3xl border-slate-100 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.1)] dark:shadow-[0_20px_50px_-15px_rgba(0,0,0,0.65)] hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200">
       <CardContent className="p-6 flex items-center gap-4">
-        <div className={`h-14 w-14 rounded-2xl grid place-items-center shrink-0 ${accent}`}>
+        <div className={`h-14 w-14 rounded-2xl grid place-items-center shrink-0 shadow-sm ${accent}`}>
           <Icon className="h-7 w-7" />
         </div>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
             {label}
           </p>
-          <p className="font-display text-3xl font-bold text-slate-900 dark:text-white mt-1">
+          <p className="font-display text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
             {value}
           </p>
         </div>

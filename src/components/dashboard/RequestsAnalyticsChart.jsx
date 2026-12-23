@@ -21,8 +21,8 @@ export function RequestsAnalyticsChart({ charts }) {
   const series = charts?.[period] || [];
 
   return (
-    <Card>
-      <CardContent className="p-6">
+    <Card className="rounded-3xl border-slate-100 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.12)] dark:shadow-[0_24px_60px_-15px_rgba(0,0,0,0.65)]">
+      <CardContent className="p-6 sm:p-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
             <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
