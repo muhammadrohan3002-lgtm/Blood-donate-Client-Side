@@ -78,7 +78,7 @@ export function DashboardHomePage() {
   if (loading) return <Spinner label="Loading dashboard..." />;
 
   return (
-    <div className="max-w-5xl mx-auto py-3 space-y-8">
+    <div className="max-w-7xl mx-auto py-3 space-y-8">
       {/* Minimalist Clean Greeting */}
       <div className="space-y-1.5">
         <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">

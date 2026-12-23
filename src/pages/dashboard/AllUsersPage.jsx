@@ -96,7 +96,7 @@ export function AllUsersPage() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto py-3 space-y-6">
+    <div className="max-w-7xl mx-auto py-3 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-crimson-600 dark:text-crimson-400">
@@ -143,15 +143,15 @@ export function AllUsersPage() {
               users.length <= 2 ? 'min-h-[260px]' : 'pb-4'
             }`}
           >
-            <table className="min-w-full divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+            <table className="w-full divide-y divide-slate-100 dark:divide-slate-800 text-sm">
               <thead className="bg-slate-50/70 dark:bg-slate-950/60 text-left text-[11px] font-bold uppercase tracking-widest text-slate-400">
                 <tr>
-                  <th className="px-5 py-4">User</th>
-                  <th className="px-4 py-4">Email</th>
-                  <th className="px-4 py-4">Blood &amp; Area</th>
-                  <th className="px-4 py-4">Role</th>
-                  <th className="px-4 py-4">Status</th>
-                  <th className="px-5 py-4 text-right">Actions</th>
+                  <th className="px-4 py-3.5">User</th>
+                  <th className="px-3 py-3.5">Email</th>
+                  <th className="px-3 py-3.5">Blood &amp; Area</th>
+                  <th className="px-3 py-3.5">Role</th>
+                  <th className="px-3 py-3.5">Status</th>
+                  <th className="px-4 py-3.5 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
@@ -165,7 +165,7 @@ export function AllUsersPage() {
                       key={item._id}
                       className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors"
                     >
-                      <td className="px-5 py-4">
+                      <td className="px-4 py-3.5">
                         <div className="flex items-center gap-3">
                           <img
                             src={item.avatar || DEFAULT_AVATAR}
@@ -187,10 +187,10 @@ export function AllUsersPage() {
                           </div>
                         </div>
                       </td>
-                      <td className="px-4 py-4 text-slate-600 dark:text-slate-300">
+                      <td className="px-3 py-3.5 text-xs text-slate-600 dark:text-slate-300 max-w-[200px] truncate" title={item.email}>
                         {item.email}
                       </td>
-                      <td className="px-4 py-4 text-xs text-slate-600 dark:text-slate-300">
+                      <td className="px-3 py-3.5 text-xs text-slate-600 dark:text-slate-300">
                         <span className="font-bold text-crimson-600 dark:text-crimson-400 mr-1.5">
                           {item.bloodGroup || '—'}
                         </span>
@@ -199,15 +199,15 @@ export function AllUsersPage() {
                           {item.upazila ? `, ${item.upazila}` : ''}
                         </span>
                       </td>
-                      <td className="px-4 py-4">
+                      <td className="px-3 py-3.5">
                         <Badge tone={item.role === 'admin' ? 'crimson' : item.role === 'volunteer' ? 'info' : 'neutral'}>
                           {item.role}
                         </Badge>
                       </td>
-                      <td className="px-4 py-4">
+                      <td className="px-3 py-3.5">
                         <Badge tone={getStatusBadgeTone(item.status)}>{item.status}</Badge>
                       </td>
-                      <td className="px-5 py-4 text-right relative">
+                      <td className="px-4 py-3.5 text-right relative">
                         <button
                           type="button"
                           disabled={isBusy}

@@ -94,7 +94,7 @@ export function AllDonationRequestsPage() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto py-3 space-y-6">
+    <div className="max-w-7xl mx-auto py-3 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-crimson-600 dark:text-crimson-400">

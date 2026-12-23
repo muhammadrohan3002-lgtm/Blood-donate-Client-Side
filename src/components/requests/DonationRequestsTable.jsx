@@ -70,7 +70,7 @@ export function DonationRequestsTable({
             : 'overflow-x-auto'
         } ${requests.length <= 3 ? 'min-h-[340px]' : 'pb-6'}`}
       >
-        <table className="min-w-full divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+        <table className="w-full divide-y divide-slate-100 dark:divide-slate-800 text-sm">
           <thead
             className={`text-left text-[11px] font-bold uppercase tracking-widest text-slate-400 ${
               scrollMaxHeight
@@ -79,14 +79,14 @@ export function DonationRequestsTable({
             }`}
           >
             <tr>
-              <th className="px-5 py-4 w-12">#</th>
-              <th className="px-4 py-4">Recipient</th>
-              <th className="px-4 py-4">Location</th>
-              <th className="px-4 py-4">Schedule</th>
-              <th className="px-4 py-4">Need</th>
-              <th className="px-4 py-4">Status</th>
-              <th className="px-4 py-4">Donor Info</th>
-              <th className="px-5 py-4 text-right">Actions</th>
+              <th className="pl-4 pr-1.5 py-3.5 w-9">#</th>
+              <th className="px-2.5 py-3.5">Recipient</th>
+              <th className="px-2.5 py-3.5">Location</th>
+              <th className="px-2.5 py-3.5">Schedule</th>
+              <th className="px-2 py-3.5">Need</th>
+              <th className="px-2 py-3.5">Status</th>
+              <th className="px-2.5 py-3.5">Donor Info</th>
+              <th className="pl-1.5 pr-4 py-3.5 text-right">Actions</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
@@ -101,91 +101,93 @@ export function DonationRequestsTable({
                   key={item._id}
                   className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors"
                 >
-                  <td className="px-5 py-4 font-display text-sm font-bold text-slate-300 dark:text-slate-600">
+                  <td className="pl-4 pr-1.5 py-3.5 font-display text-xs font-bold text-slate-300 dark:text-slate-600">
                     {rowNumber}
                   </td>
 
-                  <td className="px-4 py-4">
-                    <div className="flex items-center gap-2">
-                      <p className="font-bold text-slate-900 dark:text-white">
-                        {item.recipientName}
-                      </p>
-                      <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                        Recipient
-                      </span>
-                    </div>
-                    <p className="text-xs italic text-slate-500 dark:text-slate-400 line-clamp-1 mt-0.5">
+                  <td className="px-2.5 py-3.5 max-w-[145px]">
+                    <p className="font-bold text-slate-900 dark:text-white leading-snug truncate" title={item.recipientName}>
+                      {item.recipientName}
+                    </p>
+                    <p
+                      className="text-xs italic text-slate-500 dark:text-slate-400 truncate mt-0.5"
+                      title={item.hospitalName || `Requested by ${item.requesterName}`}
+                    >
                       {item.hospitalName || `Requested by ${item.requesterName}`}
                     </p>
                   </td>
 
-                  <td className="px-4 py-4 text-slate-700 dark:text-slate-300 whitespace-nowrap">
-                    <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium">
-                      <MapPin className="h-3.5 w-3.5 text-crimson-500 shrink-0" />
-                      {item.recipientUpazila}, {item.recipientDistrict}
+                  <td className="px-2.5 py-3.5 text-slate-700 dark:text-slate-300 max-w-[145px]">
+                    <span className="inline-flex items-start gap-1 text-xs font-medium leading-snug">
+                      <MapPin className="h-3.5 w-3.5 text-crimson-500 shrink-0 mt-0.5" />
+                      <span>
+                        {item.recipientUpazila}, {item.recipientDistrict}
+                      </span>
                     </span>
                   </td>
 
-                  <td className="px-4 py-4 whitespace-nowrap text-xs">
-                    <p className="flex items-center gap-1.5 font-medium text-slate-700 dark:text-slate-200">
+                  <td className="px-2.5 py-3.5 whitespace-nowrap text-xs">
+                    <p className="flex items-center gap-1 font-medium text-slate-700 dark:text-slate-200">
                       <Calendar className="h-3.5 w-3.5 text-slate-400 shrink-0" />
                       {formatDisplayDate(item.donationDate)}
                     </p>
-                    <p className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 mt-1">
+                    <p className="flex items-center gap-1 text-slate-500 dark:text-slate-400 mt-1">
                       <Clock className="h-3.5 w-3.5 text-slate-400 shrink-0" />
                       {item.donationTime}
                     </p>
                   </td>
 
-                  <td className="px-4 py-4">
-                    <span className="inline-flex items-center justify-center rounded-xl border border-rose-100 dark:border-crimson-900/60 bg-rose-50/90 dark:bg-crimson-950/50 px-3 py-1.5 font-display text-xs font-extrabold text-crimson-600 dark:text-crimson-400 shadow-sm">
+                  <td className="px-2 py-3.5">
+                    <span className="inline-flex items-center justify-center rounded-xl border border-rose-100 dark:border-crimson-900/60 bg-rose-50/90 dark:bg-crimson-950/50 px-2.5 py-1 font-display text-xs font-extrabold text-crimson-600 dark:text-crimson-400 shadow-sm">
                       {item.bloodGroup}
                     </span>
                   </td>
 
-                  <td className="px-4 py-4">
-                    <Badge tone={getStatusBadgeTone(item.donationStatus)} className="uppercase text-[11px] px-2.5 py-1">
+                  <td className="px-2 py-3.5 whitespace-nowrap">
+                    <Badge tone={getStatusBadgeTone(item.donationStatus)} className="uppercase text-[10px] px-2 py-0.5">
                       {item.donationStatus}
                     </Badge>
                   </td>
 
-                  <td className="px-4 py-4">
+                  <td className="px-2.5 py-3.5 max-w-[145px]">
                     {item.donationStatus === 'inprogress' && (item.donorName || item.donorEmail) ? (
                       <div className="text-xs">
-                        <p className="font-semibold text-slate-800 dark:text-slate-200">
+                        <p className="font-semibold text-slate-800 dark:text-slate-200 truncate" title={item.donorName}>
                           {item.donorName}
                         </p>
-                        <p className="text-slate-500 dark:text-slate-400">{item.donorEmail}</p>
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate" title={item.donorEmail}>
+                          {item.donorEmail}
+                        </p>
                       </div>
                     ) : (
                       <span className="text-xs text-slate-300 dark:text-slate-600">—</span>
                     )}
                   </td>
 
-                  <td className="px-5 py-4 text-right relative">
-                    <div className="inline-flex items-center justify-end gap-1.5">
+                  <td className="pl-1.5 pr-4 py-3.5 text-right relative whitespace-nowrap">
+                    <div className="inline-flex items-center justify-end gap-1">
                       {item.donationStatus === 'inprogress' && onStatusChange && (
                         <>
-                          <Button
-                            size="sm"
-                            variant="success"
+                          <button
+                            type="button"
                             disabled={isBusy}
                             onClick={() => onStatusChange(item._id, 'done')}
                             title="Mark as Done"
+                            className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 px-2 py-1 text-[11px] font-semibold text-white shadow-sm transition"
                           >
-                            <CheckCircle2 className="h-3.5 w-3.5" />
+                            <CheckCircle2 className="h-3 w-3 shrink-0" />
                             Done
-                          </Button>
-                          <Button
-                            size="sm"
-                            variant="danger"
+                          </button>
+                          <button
+                            type="button"
                             disabled={isBusy}
                             onClick={() => onStatusChange(item._id, 'canceled')}
                             title="Cancel Donation"
+                            className="inline-flex items-center gap-1 rounded-lg bg-rose-600 hover:bg-rose-700 disabled:opacity-50 px-2 py-1 text-[11px] font-semibold text-white shadow-sm transition"
                           >
-                            <XCircle className="h-3.5 w-3.5" />
+                            <XCircle className="h-3 w-3 shrink-0" />
                             Cancel
-                          </Button>
+                          </button>
                         </>
                       )}
 
@@ -198,7 +200,7 @@ export function DonationRequestsTable({
                             e.stopPropagation();
                             setOpenMenuId((prev) => (prev === item._id ? '' : item._id));
                           }}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-800 dark:hover:text-slate-100 transition"
+                          className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-800 dark:hover:text-slate-100 transition"
                         >
                           <MoreVertical className="h-4 w-4" />
                         </button>
@@ -208,7 +210,7 @@ export function DonationRequestsTable({
                     {openMenuId === item._id && (hasMenuActions || (allowStatusDropdown && onStatusChange)) && (
                       <div
                         onClick={(e) => e.stopPropagation()}
-                        className={`absolute right-5 z-30 w-52 rounded-2xl border border-slate-200/90 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xl py-2 text-left ${
+                        className={`absolute right-4 z-30 w-52 rounded-2xl border border-slate-200/90 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xl py-2 text-left ${
                           dropUp ? 'bottom-full mb-1' : 'top-full mt-1'
                         }`}
                       >

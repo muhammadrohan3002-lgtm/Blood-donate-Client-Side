@@ -230,7 +230,7 @@ export function DashboardLayout() {
 
   return (
     <div className="min-h-screen bg-slate-50/70 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex">
-      <aside className="hidden lg:block w-72 shrink-0 border-r border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 sticky top-0 h-screen overflow-y-auto shadow-[4px_0_24px_-12px_rgba(15,23,42,0.06)]">
+      <aside className="hidden lg:block w-64 shrink-0 border-r border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 sticky top-0 h-screen overflow-y-auto shadow-[4px_0_24px_-12px_rgba(15,23,42,0.06)]">
         {renderSidebarBody()}
       </aside>
 
@@ -262,7 +262,7 @@ export function DashboardLayout() {
           </span>
         </div>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto">
+        <main className="flex-1 p-4 sm:p-6 lg:p-7 max-w-7xl w-full mx-auto">
           <Outlet />
         </main>
       </div>
