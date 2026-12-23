@@ -65,7 +65,7 @@ export function DashboardLayout() {
   const navLinkClasses = ({ isActive }) =>
     `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
       isActive
-        ? 'bg-rose-50 dark:bg-crimson-950/60 text-crimson-600 dark:text-crimson-300 font-semibold border border-rose-100 dark:border-crimson-900/50 shadow-sm'
+        ? 'bg-gradient-to-r from-crimson-600 to-rose-600 text-white font-semibold shadow-md shadow-crimson-600/25'
         : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
     }`;
 
