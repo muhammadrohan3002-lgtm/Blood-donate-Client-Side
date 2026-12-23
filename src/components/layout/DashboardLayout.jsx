@@ -26,33 +26,32 @@ export function DashboardLayout() {
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  const navItems = [
-    { to: '/dashboard', label: 'Dashboard Home', icon: LayoutDashboard, end: true },
+  const mainNav = [
+    { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, end: true },
     { to: '/dashboard/profile', label: 'My Profile', icon: UserCircle2 },
   ];
 
+  const roleNav = [];
   if (user?.role === 'donor') {
-    navItems.push(
-      { to: '/dashboard/my-donation-requests', label: 'My Donation Requests', icon: ListChecks },
-      { to: '/dashboard/create-donation-request', label: 'Create Donation Request', icon: FilePlus2 }
+    roleNav.push(
+      { to: '/dashboard/my-donation-requests', label: 'My Requests', icon: ListChecks },
+      { to: '/dashboard/create-donation-request', label: 'Create Request', icon: FilePlus2 }
     );
   }
-
   if (user?.role === 'admin') {
-    navItems.push(
+    roleNav.push(
       { to: '/dashboard/all-users', label: 'All Users', icon: Users },
       {
         to: '/dashboard/all-blood-donation-request',
-        label: 'All Blood Donation Requests',
+        label: 'All Blood Requests',
         icon: Droplets,
       }
     );
   }
-
   if (user?.role === 'volunteer') {
-    navItems.push({
+    roleNav.push({
       to: '/dashboard/all-blood-donation-request',
-      label: 'All Blood Donation Requests',
+      label: 'All Blood Requests',
       icon: Droplets,
     });
   }
@@ -62,6 +61,13 @@ export function DashboardLayout() {
     setSidebarOpen(false);
     navigate('/login');
   };
+
+  const navLinkClasses = ({ isActive }) =>
+    `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
+      isActive
+        ? 'bg-rose-50 dark:bg-crimson-950/60 text-crimson-600 dark:text-crimson-300 font-semibold border border-rose-100 dark:border-crimson-900/50 shadow-sm'
+        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+    }`;
 
   const renderSidebarBody = () => (
     <div className="flex h-full flex-col justify-between p-5">
@@ -89,11 +95,14 @@ export function DashboardLayout() {
           </button>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-3.5 flex items-center gap-3 shadow-sm">
+        <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-950/60 p-3.5 flex items-center gap-3 shadow-sm">
           <img
             src={user?.avatar || DEFAULT_AVATAR}
             alt={user?.name || 'User'}
-            className="h-11 w-11 rounded-full object-cover ring-2 ring-crimson-500/40 shrink-0"
+            onError={(e) => {
+              e.currentTarget.src = DEFAULT_AVATAR;
+            }}
+            className="h-11 w-11 rounded-full object-cover ring-2 ring-crimson-500/30 shrink-0"
           />
           <div className="min-w-0">
             <p className="font-semibold text-sm text-slate-900 dark:text-white truncate">
@@ -106,28 +115,53 @@ export function DashboardLayout() {
           </div>
         </div>
 
-        <nav className="space-y-1.5" aria-label="Dashboard navigation">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            return (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
-                onClick={() => setSidebarOpen(false)}
-                className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
-                    isActive
-                      ? 'bg-crimson-600 text-white shadow-sm'
-                      : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
-                  }`
-                }
-              >
-                <Icon className="h-4 w-4 shrink-0" />
-                <span>{item.label}</span>
-              </NavLink>
-            );
-          })}
+        <nav className="space-y-5" aria-label="Dashboard navigation">
+          <div>
+            <p className="px-3.5 mb-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+              Main Menu
+            </p>
+            <div className="space-y-1">
+              {mainNav.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    end={item.end}
+                    onClick={() => setSidebarOpen(false)}
+                    className={navLinkClasses}
+                  >
+                    <Icon className="h-4 w-4 shrink-0" />
+                    <span>{item.label}</span>
+                  </NavLink>
+                );
+              })}
+            </div>
+          </div>
+
+          {roleNav.length > 0 && (
+            <div>
+              <p className="px-3.5 mb-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                {user?.role === 'donor' ? 'Donations' : 'Management'}
+              </p>
+              <div className="space-y-1">
+                {roleNav.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <NavLink
+                      key={item.to}
+                      to={item.to}
+                      onClick={() => setSidebarOpen(false)}
+                      className={navLinkClasses}
+                    >
+                      <Icon className="h-4 w-4 shrink-0" />
+                      <span>{item.label}</span>
+                    </NavLink>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </nav>
       </div>
 
@@ -169,8 +203,8 @@ export function DashboardLayout() {
   );
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex">
-      <aside className="hidden lg:block w-72 shrink-0 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 sticky top-0 h-screen overflow-y-auto">
+    <div className="min-h-screen bg-slate-50/70 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex">
+      <aside className="hidden lg:block w-72 shrink-0 border-r border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 sticky top-0 h-screen overflow-y-auto shadow-[4px_0_24px_-12px_rgba(15,23,42,0.06)]">
         {renderSidebarBody()}
       </aside>
 
