@@ -1,5 +1,8 @@
 # RedPulse — Blood Donation Platform (Client)
 
+**Live Website:** https://blood-donation-client-blush-zeta.vercel.app  
+**Live API:** https://blood-donation-server-kappa-six.vercel.app
+
 RedPulse is a full-stack community blood donation management platform built to connect blood donors with patients across all 64 districts and 497 upazilas of Bangladesh. It features role-based dashboards for Donors, Volunteers, and Administrators, real-time blood request lifecycle tracking, Stripe community funding, donor PDF directory export, and analytics charts.
 
 ## Key Features
