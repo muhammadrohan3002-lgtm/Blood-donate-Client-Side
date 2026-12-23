@@ -21,104 +21,111 @@ import { EditDonationRequestPage } from '../pages/dashboard/EditDonationRequestP
 import { AllUsersPage } from '../pages/dashboard/AllUsersPage';
 import { AllDonationRequestsPage } from '../pages/dashboard/AllDonationRequestsPage';
 
-export const router = createBrowserRouter([
-  {
-    path: '/',
-    element: <RootLayout />,
-    errorElement: <ErrorPage />,
-    children: [
-      { index: true, element: <HomePage /> },
-      { path: 'donation-requests', element: <BloodDonationRequestsPage /> },
-      {
-        path: 'donation-requests/:id',
-        element: (
-          <PrivateRoute>
-            <DonationRequestDetailsPage />
-          </PrivateRoute>
-        ),
-      },
-      { path: 'search', element: <SearchPage /> },
-      {
-        path: 'funding',
-        element: (
-          <PrivateRoute>
-            <FundingPage />
-          </PrivateRoute>
-        ),
-      },
-      {
-        path: 'login',
-        element: (
-          <GuestRoute>
-            <LoginPage />
-          </GuestRoute>
-        ),
-      },
-      {
-        path: 'register',
-        element: (
-          <GuestRoute>
-            <RegisterPage />
-          </GuestRoute>
-        ),
-      },
-    ],
-  },
-  {
-    path: '/dashboard',
-    element: (
-      <PrivateRoute>
-        <DashboardLayout />
-      </PrivateRoute>
-    ),
-    errorElement: <ErrorPage />,
-    children: [
-      { index: true, element: <DashboardHomePage /> },
-      { path: 'profile', element: <DashboardProfilePage /> },
-      {
-        path: 'my-donation-requests',
-        element: (
-          <RoleRoute allowedRoles={['donor', 'admin']}>
-            <MyDonationRequestsPage />
-          </RoleRoute>
-        ),
-      },
-      {
-        path: 'create-donation-request',
-        element: (
-          <RoleRoute allowedRoles={['donor', 'admin']}>
-            <CreateDonationRequestPage />
-          </RoleRoute>
-        ),
-      },
-      {
-        path: 'edit-donation-request/:id',
-        element: (
-          <RoleRoute allowedRoles={['donor', 'admin']}>
-            <EditDonationRequestPage />
-          </RoleRoute>
-        ),
-      },
-      {
-        path: 'all-users',
-        element: (
-          <RoleRoute allowedRoles={['admin']}>
-            <AllUsersPage />
-          </RoleRoute>
-        ),
-      },
-      {
-        path: 'all-blood-donation-request',
-        element: (
-          <RoleRoute allowedRoles={['admin', 'volunteer']}>
-            <AllDonationRequestsPage />
-          </RoleRoute>
-        ),
-      },
-    ],
-  },
-  {
-    path: '*',
-    element: <NotFoundPage />,
-  },
-]);
+const rawBaseUrl = (import.meta.env.BASE_URL || '/').trim();
+const routerBasename =
+  rawBaseUrl !== '/' ? rawBaseUrl.replace(/\/+$/, '') : undefined;
+
+export const router = createBrowserRouter(
+  [
+    {
+      path: '/',
+      element: <RootLayout />,
+      errorElement: <ErrorPage />,
+      children: [
+        { index: true, element: <HomePage /> },
+        { path: 'donation-requests', element: <BloodDonationRequestsPage /> },
+        {
+          path: 'donation-requests/:id',
+          element: (
+            <PrivateRoute>
+              <DonationRequestDetailsPage />
+            </PrivateRoute>
+          ),
+        },
+        { path: 'search', element: <SearchPage /> },
+        {
+          path: 'funding',
+          element: (
+            <PrivateRoute>
+              <FundingPage />
+            </PrivateRoute>
+          ),
+        },
+        {
+          path: 'login',
+          element: (
+            <GuestRoute>
+              <LoginPage />
+            </GuestRoute>
+          ),
+        },
+        {
+          path: 'register',
+          element: (
+            <GuestRoute>
+              <RegisterPage />
+            </GuestRoute>
+          ),
+        },
+      ],
+    },
+    {
+      path: '/dashboard',
+      element: (
+        <PrivateRoute>
+          <DashboardLayout />
+        </PrivateRoute>
+      ),
+      errorElement: <ErrorPage />,
+      children: [
+        { index: true, element: <DashboardHomePage /> },
+        { path: 'profile', element: <DashboardProfilePage /> },
+        {
+          path: 'my-donation-requests',
+          element: (
+            <RoleRoute allowedRoles={['donor', 'admin']}>
+              <MyDonationRequestsPage />
+            </RoleRoute>
+          ),
+        },
+        {
+          path: 'create-donation-request',
+          element: (
+            <RoleRoute allowedRoles={['donor', 'admin']}>
+              <CreateDonationRequestPage />
+            </RoleRoute>
+          ),
+        },
+        {
+          path: 'edit-donation-request/:id',
+          element: (
+            <RoleRoute allowedRoles={['donor', 'admin']}>
+              <EditDonationRequestPage />
+            </RoleRoute>
+          ),
+        },
+        {
+          path: 'all-users',
+          element: (
+            <RoleRoute allowedRoles={['admin']}>
+              <AllUsersPage />
+            </RoleRoute>
+          ),
+        },
+        {
+          path: 'all-blood-donation-request',
+          element: (
+            <RoleRoute allowedRoles={['admin', 'volunteer']}>
+              <AllDonationRequestsPage />
+            </RoleRoute>
+          ),
+        },
+      ],
+    },
+    {
+      path: '*',
+      element: <NotFoundPage />,
+    },
+  ],
+  routerBasename ? { basename: routerBasename } : undefined
+);

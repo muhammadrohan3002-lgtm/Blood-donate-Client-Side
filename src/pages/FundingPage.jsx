@@ -104,6 +104,7 @@ export function FundingPage() {
     try {
       const { data } = await apiClient.post('/funds/create-checkout-session', {
         amount: numericAmount,
+        returnBasePath: import.meta.env.BASE_URL || '/',
       });
       if (!data?.url) {
         throw new Error('Stripe did not return a checkout URL.');
