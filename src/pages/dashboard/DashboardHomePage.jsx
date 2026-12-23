@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import { AlertCircle, ArrowRight, Droplets, FilePlus2, HandCoins, Users } from 'lucide-react';
+import { ArrowRight, Droplets, FilePlus2, HandCoins, Users } from 'lucide-react';
 import { apiClient, getErrorMessage } from '../../lib/api';
 import { useAuth } from '../../context/AuthContext';
 import { useDynamicTitle } from '../../components/common/DynamicTitle';
@@ -94,26 +94,6 @@ export function DashboardHomePage() {
         </p>
       </div>
 
-      {(!user?.bloodGroup || !user?.district || !user?.upazila) && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-amber-200 dark:border-amber-800/60 bg-amber-50 dark:bg-amber-950/30 p-4 text-sm text-amber-900 dark:text-amber-200">
-          <div className="flex items-start gap-3">
-            <AlertCircle className="h-5 w-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
-            <div>
-              <p className="font-bold">Complete your donor profile</p>
-              <p className="mt-0.5 text-xs text-amber-800 dark:text-amber-300">
-                Add your blood group, district, and upazila so patients near you can find you in Search Donors.
-              </p>
-            </div>
-          </div>
-          <Link to="/dashboard/profile" className="shrink-0">
-            <Button size="sm" variant="primary">
-              Complete Profile
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Button>
-          </Link>
-        </div>
-      )}
-
       {isStaff ? (
         <>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
@@ -140,59 +120,44 @@ export function DashboardHomePage() {
           <RequestsAnalyticsChart charts={stats?.charts} />
         </>
       ) : (
-        <div className="space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">
-                Recent Donation Requests
-              </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Showing up to 3 of your latest blood donation requests.
-              </p>
-            </div>
-            <Link to="/dashboard/create-donation-request">
-              <Button size="sm">
-                <FilePlus2 className="h-4 w-4" />
-                Create Request
-              </Button>
-            </Link>
-          </div>
-
-          {recentRequests.length > 0 && (
-            <>
-              <DonationRequestsTable
-                requests={recentRequests}
-                onStatusChange={handleStatusChange}
-                onDelete={handleDelete}
-                canEditDelete
-                canView
-                busyId={busyId}
-              />
-
-              <div className="flex justify-end pt-2">
-                <Link to="/dashboard/my-donation-requests">
-                  <Button variant="outline">
-                    View my all request
-                    <ArrowRight className="h-4 w-4" />
-                  </Button>
-                </Link>
-              </div>
-            </>
-          )}
-
-          {recentRequests.length === 0 && (
-            <Card>
-              <CardContent className="py-12 text-center space-y-3">
-                <p className="text-sm text-slate-600 dark:text-slate-400">
-                  You have not submitted any blood donation requests yet.
+        recentRequests.length > 0 && (
+          <div className="space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">
+                  Recent Donation Requests
+                </h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Showing up to 3 of your latest blood donation requests.
                 </p>
-                <Link to="/dashboard/create-donation-request" className="inline-block">
-                  <Button size="sm">Create Your First Request</Button>
-                </Link>
-              </CardContent>
-            </Card>
-          )}
-        </div>
+              </div>
+              <Link to="/dashboard/create-donation-request">
+                <Button size="sm">
+                  <FilePlus2 className="h-4 w-4" />
+                  Create Request
+                </Button>
+              </Link>
+            </div>
+
+            <DonationRequestsTable
+              requests={recentRequests}
+              onStatusChange={handleStatusChange}
+              onDelete={handleDelete}
+              canEditDelete
+              canView
+              busyId={busyId}
+            />
+
+            <div className="flex justify-end pt-2">
+              <Link to="/dashboard/my-donation-requests">
+                <Button variant="outline">
+                  View my all request
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
+            </div>
+          </div>
+        )
       )}
     </div>
   );

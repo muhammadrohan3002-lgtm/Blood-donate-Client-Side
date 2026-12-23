@@ -4,21 +4,21 @@ RedPulse is a full-stack community blood donation management platform built to c
 
 ## Key Features
 
-- **Better Auth Authentication (Email/Password + Google OAuth)**: Unified sign-up, login, Google OAuth, and cross-origin Bearer/OTT session restoration powered by `better-auth`. First-time Google users can immediately access their dashboard and update their blood group/location in Profile.
+- **JWT Email & Password Authentication**: Standard Donor registration (with ImgBB avatar upload, blood group, Bangladesh district/upazila selection, password confirmation, default `donor` role & `active` status) and login without email verification barriers.
 - **Role-Based Dashboards (`Donor`, `Volunteer`, `Admin`)**:
-  - **Donors**: Create, edit, delete, and manage donation requests (`pending`, `inprogress`, `done`, `canceled`), view 3 latest appeals on Dashboard Home, paginate/filter My Donation Requests, and edit profile details. Blocked accounts are automatically prevented from posting new requests.
+  - **Donors**: Create, edit, delete, and manage donation requests (`pending`, `inprogress`, `done`, `canceled`), view up to 3 recent appeals on Dashboard Home (hidden until requests exist), paginate/filter My Donation Requests, and edit profile details. Blocked accounts are prevented from creating new requests.
   - **Admins**: Monitor total donors, collected funding, and request analytics (`Daily / Weekly / Monthly` charts via Recharts), manage all users (Block, Unblock, Make Volunteer, Make Admin) with status filters and pagination, and oversee all blood donation requests.
   - **Volunteers**: View platform statistics and charts, paginate and filter all donation requests, and update request fulfillment statuses without destructive edit/delete access.
-- **Public Blood Donor Search & PDF Export**: Filter donors by blood group (`A+` through `O-`), district, and upazila with one-click printable PDF export via `jsPDF`.
-- **Public Pending Requests & Private Donate Flow**: Guests can browse pending appeals; logged-in users can view full patient/hospital details and confirm blood donations via a modal that transitions requests to `inprogress`.
+- **Home Page Impact Banner**: Displays live database counters for Active Donors, Total Funding, and Total Requests alongside featured platform workflows and Contact Us messaging.
+- **Public Blood Donor Search & PDF Export**: Keeps donor listings hidden initially and searches by blood group (`A+` through `O-`), district, and upazila with one-click printable PDF export via `jsPDF`.
+- **Public Pending Requests & Private Donate Flow**: Guests browse pending appeals; logged-in users view full patient/hospital details and confirm blood donations via a modal that transitions requests to `inprogress`.
 - **Stripe Funding Portal**: Private funding directory with Stripe `CardElement` payment intent processing and paginated donor contribution history.
-- **Modern UX**: Responsive sidebar dashboard, Framer Motion animations, Dark/Light mode toggle persisted in `localStorage`, ImgBB avatar uploads during registration and profile updates, and custom toast/modal feedback (zero browser alert/confirm popups).
+- **Modern UX**: Responsive sidebar dashboard (no top navbar in dashboard), Framer Motion animations, Dark/Light mode toggle persisted in `localStorage`, ImgBB avatar uploads, and custom toast/modal feedback (zero browser alert/confirm popups).
 
 ## Tech Stack & NPM Packages
 
 - `react` & `react-dom`
 - `react-router-dom`
-- `better-auth`
 - `axios`
 - `tailwindcss` / `clsx` / `tailwind-merge`
 - `framer-motion`
